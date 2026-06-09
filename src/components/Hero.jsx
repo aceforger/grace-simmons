@@ -10,8 +10,17 @@ export default function Hero() {
 
   return (
     <section id="home" className="min-h-screen flex items-center relative overflow-hidden">
-      {/* Starry sky background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0A0F1E] via-[#101C36] to-[#1A2540]"></div>
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <img 
+          src="/images/bg.png" 
+          alt="Background" 
+          className="w-full h-full object-cover"
+        />
+        {/* Dark overlay to match theme */}
+        <div className="absolute inset-0 bg-[#0A0F1E]/40"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0F1E]/40 via-transparent to-[#1A2540]/70"></div>
+      </div>
 
       {/* Stars */}
       {[...Array(100)].map((_, i) => (
@@ -60,7 +69,7 @@ export default function Hero() {
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[450px]">
         
         {/* AURA GIF - Integrated into the design */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[350px] h-[280px] opacity-90 mix-blend-screen">
+        {/* <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[350px] h-[280px] opacity-90 mix-blend-screen">
           <img 
             src="/images/aura.gif" 
             alt="Energy aura" 
@@ -71,7 +80,7 @@ export default function Hero() {
               WebkitMaskImage: 'radial-gradient(ellipse at center, black 40%, transparent 70%)'
             }}
           />
-        </div>
+        </div> */}
 
         {/* Red aura layers behind gif */}
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[550px] h-[350px] bg-gradient-to-t from-[#C23B4A]/35 via-[#C23B4A]/12 to-transparent rounded-t-full blur-[35px] animate-mystical-glow"></div>
